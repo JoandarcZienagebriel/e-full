@@ -14,8 +14,7 @@ export default function ProductDetail() {
   const [product, setProduct] = useState([]);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
-  const [selectedShape, setSelectedShape] = useState(null);
-  const [cart, setCart]= useState([])
+  
 
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
@@ -75,12 +74,10 @@ useEffect(() => {
 
   return null;
 };
-const csrfToken = getCookie("csrftoken");
-const {token}= useContext(UserContext);
   const handleFormSubmit = async(e)=> {
     e.preventDefault();
  
-    addItem(product, quantity, selectedShape);
+    addItem(product, quantity);
     openCart();
 }
 
