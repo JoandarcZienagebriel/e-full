@@ -8,7 +8,6 @@ import QuantitySelector from '../components/cart/QuantitySelector';
 import Button from '../components/common/Button';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import axios from 'axios';
-import { UserContext } from '../components/UserContext';
 export default function ProductDetail() {
   const { slug } = useParams();
   const [product, setProduct] = useState([]);
@@ -20,6 +19,19 @@ export default function ProductDetail() {
   const openCart = useCartStore((s) => s.openCart);
 const API_URL = import.meta.env.VITE_API_URL;
 
+  const getCookie = (name) => {
+  const cookies = document.cookie.split(";");
+
+  for (let cookie of cookies) {
+    const [key, value] = cookie.trim().split("=");
+
+    if (key === name) {
+      return decodeURIComponent(value);
+    }
+  }
+
+  return null;
+};
 
 useEffect(() => {
   setLoading(true);
@@ -61,19 +73,7 @@ useEffect(() => {
       </div>
     );
   }
-  const getCookie = (name) => {
-  const cookies = document.cookie.split(";");
 
-  for (let cookie of cookies) {
-    const [key, value] = cookie.trim().split("=");
-
-    if (key === name) {
-      return decodeURIComponent(value);
-    }
-  }
-
-  return null;
-};
   const handleFormSubmit = async(e)=> {
     e.preventDefault();
  
