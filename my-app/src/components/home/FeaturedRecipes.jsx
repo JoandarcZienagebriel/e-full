@@ -13,11 +13,9 @@ export default function FeaturedRecipes() {
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-6 px-4 md:px-8 lg:px-12 pb-4">
         {RECIPES.map((recipe, index) => (
-          <motion.div
-            
-          >
-            <Link
-              to={recipe.redirectTo}
+       
+            <a
+          
               className="block relative h-auto aspect-[4/3] group"
               aria-label={`${recipe.name} - ${recipe.overlayText}`}
             >
@@ -40,8 +38,8 @@ export default function FeaturedRecipes() {
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-obsidian/80 to-transparent group-hover:opacity-0 transition-opacity">
                 <h3 className="font-heading text-lg text-alabaster">{recipe.name}</h3>
               </div>
-            </Link>
-          </motion.div>
+            </a>
+      
         ))}
       </div>
     </AnimatedSection>
