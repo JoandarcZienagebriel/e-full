@@ -157,10 +157,13 @@ console.log('response:', response)
               name="phone"
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              placeholder="+251966070743"
               required
             />
             <div>
-            
+             <label className="block mb-2 font-medium">
+    Select Your Address
+  </label>
               {address.map((choice)=>(
 
             
