@@ -2,30 +2,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { RECIPES } from '../../constants/recipes';
 import AnimatedSection from '../../components/animations/AnimatedSection';
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import { useEffect, useRef } from 'react';
 export default function FeaturedRecipes() {
 
-const recipe = useRef(null)
-useEffect(()=>{
-  const ctx = gsap.context(()=>{
-    const el = recipe.current;
-   gsap.to( el,{
-  x:-900,
-  duration:2,
-  ease:'power2.in',
-  scrollTrigger:{
-    trigger:el,
-    scrub:1,
-    start:'top 60%',
-    end: '+=1500'
-  }
-
-});
-  })
-    return ()=>ctx.revert();
-},[])
 
   return (
     <AnimatedSection className="py-16 bg-obsidian border-b-4 border-gold text-alabaster md:py-24">
@@ -33,7 +11,7 @@ useEffect(()=>{
         <h2 className="font-heading text-3xl text-center md:text-4xl font-medium">Featured Recipes</h2>
         <p className="text-sm text-center font-bold text-muted-foreground mt-2">Inspiration for your next meal</p>
       </div>
-      <div className="flex gap-4 md:gap-6 overflow-x-auto hide-scrollbar px-4 md:px-8 lg:px-12 pb-4" ref={recipe}>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-6 px-4 md:px-8 lg:px-12 pb-4">
         {RECIPES.map((recipe, index) => (
           <motion.div
             

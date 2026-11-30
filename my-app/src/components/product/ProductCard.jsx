@@ -61,7 +61,7 @@ export default function ProductCard({ product, index = 0 }) {
             aria-label={`Add ${product.name} to cart`}
           >
             
-            Order Now
+            Add to Cart
           </button>
         </div>
       </div>

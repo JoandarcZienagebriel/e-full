@@ -28,7 +28,7 @@ export default function BestSellers() {
           <p className="text-sm text-center font-bold text-muted-foreground mt-2 pb-10">Our most loved pasta varieties</p>
         </div>
       </div>
-      <div className="px-4 md:px-8 lg:grid grid-cols-4" >
+      <div className="px-4 mx-auto md:px-8" >
         <ProductGrid products={bestSellers}  />
       </div>
     </div>

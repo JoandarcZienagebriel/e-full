@@ -9,19 +9,7 @@ import { useEffect, useRef } from 'react';
 gsap.registerPlugin(ScrollTrigger)
 export default function BrowseByCategory() {
 
-  useEffect(()=>{
-    const ctx= gsap.context(()=>{
-      const item = gsap.utils.toArray('.category');
-      gsap.to(item, {
-        xPercent:-50,
-        repeat:-1,
-        ease:'none',
-        duration:15,
-      })
-    });
-    return()=>ctx.revert();
-    
-  }, [])
+
  
 
   return (
@@ -30,16 +18,14 @@ export default function BrowseByCategory() {
         <h2 className="font-heading text-3xl text-center md:text-4xl font-medium">Browse by Category</h2>
         <p className="text-sm text-center font-bold text-muted-foreground mt-2">Find your favorite pasta shape</p>
       </div>
-      <div className="category grid grid-flow-col hide-scrollbar gap-12 ml-4 px-4 md:px-8 lg:px-12 pb-4">
+      <div className="category grid gap-12 mx-auto px-4 md:px-8 md:grid-cols-2 lg:grid-cols-3 lg:px-12 pb-4">
         {CATEGORIES.map((cat, index) => (
-           <div
-            key={cat.id}
           
-          >
+          
           <Link
             key={cat.id}
             to={`/shop?category=${cat.slug}`}
-            className="flex flex-col items-center min-w-[120px] md:min-w-[160px] group"
+            className="min-w-[120px] md:min-w-[160px] group"
           >
             <div className="aspect-square h-[20rem] w-full bg-platinum mb-3">
               <img
@@ -53,7 +39,7 @@ export default function BrowseByCategory() {
               {cat.name}
             </span>
           </Link>
-          </div>
+  
         ))}
       </div>
     </div>

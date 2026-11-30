@@ -73,7 +73,7 @@ export default function CartDrawer() {
                           <p className="text-xs text-muted-foreground">{item.selectedShape}</p>
                         )}
                         <p className="text-xs text-muted-foreground">{item.packSize}</p>
-                        <p className="text-sm font-medium mt-1">{item.price}</p>
+                        <p className="text-sm font-medium mt-1">{item.price} Birr</p>
 
                         <div className="flex items-center justify-between mt-2">
                           <div className="flex items-center border border-obsidian">
